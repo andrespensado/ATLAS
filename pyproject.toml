@@ -1,0 +1,27 @@
+[project]
+name = "atlas-mvp"
+version = "0.1.0"
+description = "Atlas MVP-0: preguntas seguras sobre PostgreSQL"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "uvicorn>=0.30,<1",
+  "sqlalchemy>=2.0,<2.1",
+  "psycopg[binary]>=3.2,<4",
+  "sqlglot>=26,<30",
+  "openai>=1.50,<3",
+  "pydantic-settings>=2.5,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

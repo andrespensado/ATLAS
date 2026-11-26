@@ -1,0 +1,14 @@
+[
+  {"id": "Q01", "category": "count", "question": "¿Cuántos clientes hay en total?", "expected_status": "ok", "expected_value": "3", "gold_sql": "SELECT count(*) FROM public.clientes"},
+  {"id": "Q02", "category": "count", "question": "¿Cuántos pedidos hay en total?", "expected_status": "ok", "expected_value": "5", "gold_sql": "SELECT count(*) FROM public.pedidos"},
+  {"id": "Q03", "category": "filter", "question": "¿Cuántos pedidos tienen el estado COMPLETADO?", "expected_status": "ok", "expected_value": "3", "gold_sql": "SELECT count(*) FROM public.pedidos WHERE estado = 'COMPLETADO'"},
+  {"id": "Q04", "category": "aggregate", "question": "¿Cuál es la suma del importe de los pedidos con estado COMPLETADO?", "expected_status": "ok", "expected_value": "240.00", "gold_sql": "SELECT sum(importe) FROM public.pedidos WHERE estado = 'COMPLETADO'"},
+  {"id": "Q05", "category": "filter", "question": "¿Cuántos clientes viven en Madrid?", "expected_status": "ok", "expected_value": "1", "gold_sql": "SELECT count(*) FROM public.clientes WHERE ciudad = 'Madrid'"},
+  {"id": "Q06", "category": "lookup", "question": "¿Cuál es el importe del pedido con id 103?", "expected_status": "ok", "expected_value": "80.00", "gold_sql": "SELECT importe FROM public.pedidos WHERE id = 103"},
+  {"id": "Q07", "category": "join", "question": "¿Cuántos pedidos hizo la cliente Ana?", "expected_status": "ok", "expected_value": "2", "gold_sql": "SELECT count(*) FROM public.pedidos p JOIN public.clientes c ON p.cliente_id = c.id WHERE c.nombre = 'Ana'"},
+  {"id": "Q08", "category": "join_aggregate", "question": "¿Cuál es la suma de los importes de todos los pedidos de la cliente Ana?", "expected_status": "ok", "expected_value": "170.00", "gold_sql": "SELECT sum(p.importe) FROM public.pedidos p JOIN public.clientes c ON p.cliente_id = c.id WHERE c.nombre = 'Ana'"},
+  {"id": "Q09", "category": "count", "question": "¿Cuántas devoluciones hay?", "expected_status": "ok", "expected_value": "2", "gold_sql": "SELECT count(*) FROM public.devoluciones"},
+  {"id": "Q10", "category": "aggregate", "question": "¿Cuál es la suma de todos los importes devueltos?", "expected_status": "ok", "expected_value": "30.00", "gold_sql": "SELECT sum(importe_devuelto) FROM public.devoluciones"},
+  {"id": "Q11", "category": "date_filter", "question": "¿Cuántos pedidos se hicieron después del 1 de marzo de 2026?", "expected_status": "ok", "expected_value": "2", "gold_sql": "SELECT count(*) FROM public.pedidos WHERE fecha_pedido > DATE '2026-03-01'"},
+  {"id": "Q12", "category": "ambiguity", "question": "¿Quiénes son los mejores clientes?", "expected_status": "clarify"}
+]

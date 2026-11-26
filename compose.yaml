@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: atlas_demo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: atlas_local_admin
+      ATLAS_READER_PASSWORD: ${ATLAS_READER_PASSWORD:-atlas_dev_reader}
+    ports:
+      - "127.0.0.1:5438:5432"
+    volumes:
+      - atlas_pg:/var/lib/postgresql/data
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d atlas_demo"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      ATLAS_DATABASE_URL: postgresql+psycopg://atlas_reader:${ATLAS_READER_PASSWORD:-atlas_dev_reader}@db:5432/atlas_demo
+      ATLAS_LLM_API_KEY: ${ATLAS_LLM_API_KEY:-}
+      ATLAS_LLM_MODEL: ${ATLAS_LLM_MODEL:-}
+      ATLAS_LLM_BASE_URL: ${ATLAS_LLM_BASE_URL:-}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).close()"]
+      interval: 3s
+      timeout: 6s
+      retries: 10
+
+volumes:
+  atlas_pg:

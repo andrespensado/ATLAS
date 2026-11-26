@@ -1,0 +1,8 @@
+.git
+.venv
+.env
+.pytest_cache
+__pycache__
+tests
+*.egg-info
+ATLAS_especificacion_implementacion_v4.md

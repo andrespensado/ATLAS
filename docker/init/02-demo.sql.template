@@ -1,0 +1,40 @@
+CREATE ROLE atlas_reader LOGIN PASSWORD :'reader_password';
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE atlas_demo TO atlas_reader;
+GRANT USAGE ON SCHEMA public TO atlas_reader;
+
+CREATE TABLE public.clientes (
+  id integer PRIMARY KEY,
+  nombre text NOT NULL,
+  ciudad text NOT NULL
+);
+COMMENT ON TABLE public.clientes IS 'Clientes ficticios de demostración';
+CREATE TABLE public.pedidos (
+  id integer PRIMARY KEY,
+  cliente_id integer NOT NULL REFERENCES public.clientes(id),
+  fecha_pedido date NOT NULL,
+  importe numeric(12,2) NOT NULL,
+  estado text NOT NULL
+);
+COMMENT ON COLUMN public.pedidos.estado IS 'COMPLETADO, PENDIENTE o CANCELADO; no implica una regla de facturación aprobada';
+CREATE TABLE public.devoluciones (
+  id integer PRIMARY KEY,
+  pedido_id integer NOT NULL REFERENCES public.pedidos(id),
+  fecha_devolucion date NOT NULL,
+  importe_devuelto numeric(12,2) NOT NULL
+);
+
+INSERT INTO public.clientes VALUES
+  (1, 'Ana', 'Madrid'), (2, 'Luis', 'Valencia'), (3, 'Sara', 'Sevilla');
+INSERT INTO public.pedidos VALUES
+  (101, 1, '2026-01-10', 120.00, 'COMPLETADO'),
+  (102, 1, '2026-02-02', 50.00, 'PENDIENTE'),
+  (103, 2, '2026-01-15', 80.00, 'COMPLETADO'),
+  (104, 3, '2026-03-05', 200.00, 'CANCELADO'),
+  (105, 3, '2026-04-01', 40.00, 'COMPLETADO');
+INSERT INTO public.devoluciones VALUES
+  (201, 101, '2026-01-20', 20.00), (202, 103, '2026-02-01', 10.00);
+
+GRANT SELECT ON public.clientes, public.pedidos, public.devoluciones TO atlas_reader;
+ALTER ROLE atlas_reader SET default_transaction_read_only = on;
+ALTER ROLE atlas_reader SET search_path = public;
