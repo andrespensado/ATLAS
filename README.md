@@ -46,6 +46,19 @@ Las pruebas automáticas usan un planificador simulado y comprueban introspecci�
 
 Para publicar el proyecto, sigue la [lista de tareas del propietario](docs/PUBLISH_CHECKLIST.md). La [arquitectura y los límites](docs/ARCHITECTURE.md) explican qué demuestra este MVP-0 y qué queda para las siguientes fases.
 
+## Próximos pasos
+
+Estos pasos amplían el MVP-0; no son requisitos para publicar el código actual.
+
+1. **Validar el recorrido con un LLM real.** Configurar el proveedor en `.env`, ejecutar los 12 casos con `scripts/smoke.py` y documentar modelo, fecha, aciertos y fallos sin incluir secretos.
+2. **Incorporar fuentes PostgreSQL.** Registrar una conexión de lectura, guardar un snapshot del esquema y detectar cambios. Mantener el catálogo de Atlas separado de la base de datos origen.
+3. **Añadir semántica revisable.** Permitir contexto operacional, generar borradores de definiciones y aprobarlos o corregirlos con historial. Las sugerencias del LLM no se usarán como reglas empresariales hasta su revisión.
+4. **Completar y medir la arquitectura B.** Ampliar los casos verificados, mejorar las aclaraciones y registrar por ejecución el plan, el contexto empleado, la latencia y el resultado de la evaluación.
+5. **Construir la arquitectura C.** Usar LangGraph y herramientas de esquema y consulta con límites de pasos, reanudación tras aclaraciones y la misma política SQL y permisos efectivos que B.
+6. **Comparar B y C.** Añadir CSV, cuatro dominios y 80 preguntas con resultados de referencia; medir exactitud, seguridad, latencia y coste, además de un conjunto adversarial separado. Incorporar después una interfaz mínima para la demo.
+
+Azure, RAG de metadatos y memoria de mejora supervisada quedan como extensiones posteriores al benchmark.
+
 ## Seguridad y alcance
 
 - El usuario `atlas_reader` tiene `SELECT` solo en las tres tablas demo; la ejecución abre una transacción de lectura con timeout de 5 segundos.
